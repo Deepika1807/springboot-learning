@@ -9,7 +9,7 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
 public class Cshmodule1Application implements CommandLineRunner {
 
     @Autowired
-    PaymentService paymentServiceObj;
+    NotificationService notificationServiceObj;
 
 	public static void main(String[] args) {
 		SpringApplication.run(Cshmodule1Application.class, args);
@@ -18,9 +18,6 @@ public class Cshmodule1Application implements CommandLineRunner {
 
     @Override
     public void run(String... args) throws Exception {
-
-        System.out.println(paymentServiceObj.hashCode());
-
-        paymentServiceObj.pay();
+        notificationServiceObj.send("hello");
     }
 }
